@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapobrata Biswas | Digital Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --gold-accent: #d4af37;
+            /* Premium Gold */
+            --gold-hover: #b5952f;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Splash Screen CSS --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .qr-scanner-box {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: var(--gold-accent);
+            overflow: hidden;
+        }
+
+        .laser-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-accent);
+            box-shadow: 0 0 10px var(--gold-accent);
+            animation: scan 1.5s infinite linear;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            50% {
+                top: 100%;
+            }
+
+            100% {
+                top: 0;
+            }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--gold-accent);
+            letter-spacing: 2px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* --- Main Content CSS (Glassmorphism) --- */
+        #main-content {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+            display: none;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--gold-accent), #f9f295);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: var(--bg-color);
+            font-weight: 600;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .designation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .designation span {
+            color: var(--gold-accent);
+            font-weight: 500;
+        }
+
+        /* Quick Action Buttons */
+        .quick-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: var(--gold-accent);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        /* Details List */
+        .info-list {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-icon {
+            width: 40px;
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        .info-value a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        /* Save Contact Button */
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold-accent);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .save-btn:hover {
+            background: var(--gold-hover);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <div class="qr-scanner-box">
+            <i class="fa-solid fa-qrcode"></i>
+            <div class="laser-line"></div>
+        </div>
+        <div class="loading-text">SCANNING PROFILE...</div>
+    </div>
+
+    <div id="main-content">
+        <div class="profile-card">
+            <div class="avatar">TB</div>
+
+            <h1 class="name">Tapobrata Biswas</h1>
+            <p class="designation">Student at <span>Google</span></p>
+
+            <div class="quick-actions">
+                <a href="tel:9065789068" class="action-btn"><i class="fa-solid fa-phone"></i></a>
+                <a href="mailto:tapobrata@gmail.com" class="action-btn"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://goldedgebusiness.netlify.app/" target="_blank" class="action-btn"><i
+                        class="fa-solid fa-globe"></i></a>
+            </div>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="info-text">
+                        <div class="info-label">Mobile & Work</div>
+                        <div class="info-value"><a href="tel:9065789068">+91 9065789068</a></div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                    <div class="info-text">
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value"><a href="mailto:tapobrata@gmail.com">tapobrata@gmail.com</a></div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-link"></i></div>
+                    <div class="info-text">
+                        <div class="info-label">Website</div>
+                        <div class="info-value"><a href="https://goldedgebusiness.netlify.app/"
+                                target="_blank">goldedgebusiness.netlify.app</a></div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-text">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">Tarapith, Birbhum, West Bengal 731233, India</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="downloadVCard()">
+                <i class="fa-solid fa-user-plus"></i> Save to Contacts
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Splash Screen Logic (2 Seconds delay) ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                const main = document.getElementById('main-content');
+
+                // Fade out splash
+                splash.style.opacity = '0';
+
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    // Reveal main content
+                    main.style.display = 'block';
+                    // Small delay to allow display:block to apply before animating opacity
+                    setTimeout(() => {
+                        main.style.opacity = '1';
+                        main.style.transform = 'translateY(0)';
+                    }, 50);
+                }, 500); // match transition time
+            }, 2000); // 2 Seconds scanner effect
+        });
+
+        // --- 2. vCard Generation & Download Logic ---
+        function downloadVCard() {
+            // vCard string structure strictly maintaining line breaks
+            const vcardData =
+                "BEGIN:VCARD\n" +
+                "VERSION:3.0\n" +
+                "FN:Tapobrata Biswas\n" +
+                "N:Biswas;Tapobrata;;;\n" +
+                "ORG:Google\n" +
+                "TITLE:Student\n" +
+                "TEL;TYPE=WORK,VOICE:+919065789068\n" +
+                "TEL;TYPE=CELL,VOICE:+919065789068\n" +
+                "EMAIL;TYPE=PREF,INTERNET:tapobrata@gmail.com\n" +
+                "URL:https://goldedgebusiness.netlify.app/\n" +
+                "ADR;TYPE=WORK:;;Tarapith;Tarapith;West Bengal;731233;India\n" +
+                "END:VCARD";
+
+            // Create a Blob containing the vCard data
+            const blob = new Blob([vcardData], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+
+            // Create a temporary anchor element and trigger download
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'Tapobrata_Biswas.vcf';
+            document.body.appendChild(a);
+            a.click();
+
+            // Cleanup
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+
+</html>
